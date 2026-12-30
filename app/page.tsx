@@ -125,6 +125,63 @@ const achievements = [
   ["Merit award", "Prime Minister’s Laptop Scheme · SMIU, 2025"],
 ];
 
+const cubeFaces = [
+  {
+    side: "front",
+    colors: [
+      "amber", "mint", "mint",
+      "mint", "mint", "mint",
+      "mint", "mint", "mint",
+    ],
+    solvingIndex: 0,
+  },
+  {
+    side: "back",
+    colors: [
+      "amber", "amber", "amber",
+      "amber", "mint", "amber",
+      "amber", "amber", "amber",
+    ],
+    solvingIndex: 4,
+  },
+  {
+    side: "right",
+    colors: [
+      "coral", "blue", "coral",
+      "coral", "coral", "coral",
+      "coral", "coral", "coral",
+    ],
+    solvingIndex: 1,
+  },
+  {
+    side: "left",
+    colors: [
+      "blue", "blue", "blue",
+      "blue", "blue", "violet",
+      "blue", "blue", "blue",
+    ],
+    solvingIndex: 5,
+  },
+  {
+    side: "top",
+    colors: [
+      "cream", "cream", "cream",
+      "cream", "cream", "cream",
+      "coral", "cream", "cream",
+    ],
+    solvingIndex: 6,
+  },
+  {
+    side: "bottom",
+    colors: [
+      "violet", "violet", "violet",
+      "violet", "violet", "violet",
+      "violet", "cream", "violet",
+    ],
+    solvingIndex: 7,
+  },
+];
+
 function ArrowIcon() {
   return (
     <svg
@@ -265,7 +322,33 @@ export default function Home() {
               <span className="radar-point point-one" />
               <span className="radar-point point-two" />
               <span className="radar-point point-three" />
-              <span className="radar-center">MS</span>
+              <span className="cube-readout cube-readout-top">
+                CUBE ENGINE <strong>03</strong>
+              </span>
+              <div
+                className="cube-stage"
+                role="img"
+                aria-label="Animated 3D Rubik's cube in a cyber operations display"
+              >
+                <div className="rubiks-cube" aria-hidden="true">
+                  {cubeFaces.map((face) => (
+                    <div
+                      className={`cube-face cube-face-${face.side}`}
+                      key={face.side}
+                    >
+                      {face.colors.map((color, index) => (
+                        <span
+                          className={`cube-tile cube-tile-${color}${index === face.solvingIndex ? ` cube-solution-${face.side}` : ""}`}
+                          key={`${face.side}-${index}`}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <span className="cube-readout cube-readout-bottom">
+                SOLVER <strong>ACTIVE</strong>
+              </span>
               <span className="radar-coordinate coordinate-one">24.86° N</span>
               <span className="radar-coordinate coordinate-two">67.01° E</span>
             </div>
